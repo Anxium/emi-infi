@@ -73,6 +73,42 @@ const businessSchema = {
   },
 };
 
+// --- Person JSON-LD (renforce l'E-E-A-T : expertise médicale) ---
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': canonicalUrl + '#person',
+  name: site.nom,
+  jobTitle: site.titre,
+  telephone: site.telephoneLien,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.rue,
+    postalCode: site.codePostal,
+    addressLocality: site.ville,
+    addressCountry: 'BE',
+  },
+  worksFor: { '@id': canonicalUrl + '#business' },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'license',
+    name: 'Agrément INAMI',
+    identifier: site.inami,
+    recognizedBy: {
+      '@type': 'GovernmentOrganization',
+      name: 'INAMI — Institut national d\u2019assurance maladie-invalidité',
+      url: 'https://www.inami.fgov.be/',
+    },
+  },
+  knowsAbout: site.services.map((s) => s.titre),
+  areaServed: site.communes.map((commune) => ({
+    '@type': 'City',
+    name: commune,
+    addressCountry: 'BE',
+  })),
+};
+
 // --- FAQPage JSON-LD ---
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -123,6 +159,7 @@ const faqSchema = {
     {includeStructuredData && (
       <>
         <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+        <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
         <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
       </>
     )}
