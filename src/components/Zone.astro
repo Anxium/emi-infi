@@ -1,0 +1,65 @@
+---
+import { site } from '../data/site.ts';
+import RevealOnScroll from './RevealOnScroll.astro';
+---
+<section id="zone" aria-labelledby="zone-title">
+  <div class="container zone-grid">
+    <RevealOnScroll class="zone-text">
+      <p class="eyebrow">Zone d'intervention</p>
+      <h2 id="zone-title" class="section-title">Je me déplace près de chez vous</h2>
+      <p class="section-lede">
+        Je couvre {site.ville} et plusieurs communes avoisinantes. Tarifs officiels INAMI, tiers payant systématique&nbsp;: vous n'avancez rien.
+      </p>
+      <div class="zone-info">
+        <p><strong>Horaires&nbsp;:</strong> lundi au vendredi, 7h00 – 20h00. Week-ends et jours fériés sur rendez-vous.</p>
+        <p><strong>Votre commune n'est pas listée ?</strong> <a href="#contact">Contactez-moi</a>, je peux peut-être vous dépanner.</p>
+      </div>
+    </RevealOnScroll>
+
+    <RevealOnScroll class="zone-list-wrap" delay={100}>
+      <ul class="zone-list" role="list" aria-label="Communes desservies">
+        {site.communes.map((commune) => (
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>{commune}</span>
+          </li>
+        ))}
+      </ul>
+    </RevealOnScroll>
+  </div>
+</section>
+
+<style>
+  .zone-grid {
+    display: grid;
+    gap: var(--sp-7);
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  @media (min-width: 960px) { .zone-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-8); } }
+
+  .zone-info { margin-top: var(--sp-5); }
+  .zone-info p { color: var(--color-ink-soft); font-size: var(--fs-sm); margin-bottom: var(--sp-3); }
+  .zone-info strong { color: var(--color-ink); }
+
+  .zone-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-2) var(--sp-4);
+    padding: var(--sp-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .zone-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: 0.35rem 0;
+    font-size: var(--fs-sm);
+  }
+  .zone-list svg { color: var(--color-primary); flex-shrink: 0; }
+</style>

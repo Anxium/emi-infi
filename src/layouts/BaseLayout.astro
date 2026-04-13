@@ -1,0 +1,136 @@
+---
+import { site } from '../data/site.ts';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/fraunces/500.css';
+import '@fontsource/fraunces/600.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  includeStructuredData?: boolean;
+}
+
+const {
+  title = site.meta.title,
+  description = site.meta.description,
+  canonical,
+  includeStructuredData = false,
+} = Astro.props;
+
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? 'https://example.be').toString();
+const ogImage = new URL(site.meta.ogImage, Astro.site ?? 'https://example.be').toString();
+
+// --- Schema.org JSON-LD (MedicalBusiness) ---
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalBusiness',
+  '@id': canonicalUrl + '#business',
+  name: site.nom + ' — ' + site.titre,
+  description,
+  url: canonicalUrl,
+  telephone: site.telephoneLien,
+  email: site.email,
+  priceRange: '€€ (tarifs INAMI)',
+  medicalSpecialty: 'Nursing',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.rue,
+    postalCode: site.codePostal,
+    addressLocality: site.ville,
+    addressCountry: 'BE',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: site.geo.latitude,
+    longitude: site.geo.longitude,
+  },
+  areaServed: site.communes.map((commune) => ({
+    '@type': 'City',
+    name: commune,
+    addressCountry: 'BE',
+  })),
+  openingHoursSpecification: site.openingHoursSpec.map((spec) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: spec.days.map((d) => `https://schema.org/${d}`),
+    opens: spec.opens,
+    closes: spec.closes,
+  })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Services infirmiers à domicile',
+    itemListElement: site.services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'MedicalProcedure',
+        name: s.titre,
+        description: s.description,
+      },
+    })),
+  },
+};
+
+// --- FAQPage JSON-LD ---
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: site.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.r },
+  })),
+};
+---
+<!DOCTYPE html>
+<html lang="fr-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#2a9d8f" />
+    <meta name="color-scheme" content="light" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_BE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={site.nom} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Favicons / PWA -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    <!-- Structured data -->
+    {includeStructuredData && (
+      <>
+        <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+        <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+      </>
+    )}
+
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Aller au contenu principal</a>
+    <slot />
+  </body>
+</html>

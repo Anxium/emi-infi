@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site.ts';
+---
+<BaseLayout
+  title={`Politique de confidentialité | ${site.nom}`}
+  description="Comment vos données personnelles sont traitées par {{NOM}}, infirmière indépendante, conformément au RGPD."
+>
+  <Header />
+  <main id="main" class="legal">
+    <div class="container container-narrow">
+      <h1>Politique de confidentialité</h1>
+      <p class="updated">Dernière mise à jour&nbsp;: {new Date().toISOString().slice(0, 10)}</p>
+
+      <p>
+        La protection de votre vie privée est essentielle. Cette politique explique, en application du <strong>Règlement Général sur la Protection des Données (RGPD)</strong> et de la loi belge du 30 juillet 2018, comment vos données personnelles sont collectées, utilisées et protégées sur ce site.
+      </p>
+
+      <h2>Responsable du traitement</h2>
+      <p>
+        {site.nom}, {site.titre}<br />
+        {site.rue}, {site.codePostal} {site.ville}<br />
+        E-mail&nbsp;: <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+
+      <h2>Données collectées via le formulaire de contact</h2>
+      <ul>
+        <li>Nom et prénom</li>
+        <li>Adresse e-mail</li>
+        <li>Numéro de téléphone (facultatif)</li>
+        <li>Contenu de votre message</li>
+      </ul>
+
+      <h2>Finalité du traitement</h2>
+      <p>
+        Vos données sont utilisées <strong>uniquement</strong> pour répondre à votre demande de contact et, le cas échéant, organiser une prise en charge. Elles ne sont en aucun cas revendues ni partagées avec des tiers à des fins commerciales.
+      </p>
+
+      <h2>Base légale</h2>
+      <p>
+        Le traitement repose sur votre consentement (envoi du formulaire) et sur l'intérêt légitime du responsable de traitement à répondre aux demandes qui lui sont adressées.
+      </p>
+
+      <h2>Durée de conservation</h2>
+      <p>
+        Les e-mails de contact sont conservés le temps nécessaire au traitement de votre demande, puis archivés pour une durée maximale de 3 ans. Si vous devenez patient·e, vos données médicales sont conservées selon la législation applicable aux prestataires de soins (10 ans minimum).
+      </p>
+
+      <h2>Secret professionnel</h2>
+      <p>
+        Toutes les informations médicales et personnelles échangées dans le cadre des soins sont protégées par le secret professionnel auquel je suis tenue (art. 458 du Code pénal et Code de déontologie des praticiens de l'art infirmier).
+      </p>
+
+      <h2>Vos droits</h2>
+      <p>Conformément au RGPD, vous disposez des droits suivants&nbsp;:</p>
+      <ul>
+        <li>droit d'accès à vos données&nbsp;;</li>
+        <li>droit de rectification&nbsp;;</li>
+        <li>droit à l'effacement («&nbsp;droit à l'oubli&nbsp;»)&nbsp;;</li>
+        <li>droit à la limitation du traitement&nbsp;;</li>
+        <li>droit d'opposition&nbsp;;</li>
+        <li>droit à la portabilité.</li>
+      </ul>
+      <p>
+        Pour exercer ces droits, contactez-moi à l'adresse <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+
+      <h2>Droit de plainte</h2>
+      <p>
+        Si vous estimez que le traitement de vos données n'est pas conforme, vous pouvez introduire une réclamation auprès de l'<a href="https://www.autoriteprotectiondonnees.be/" target="_blank" rel="noopener">Autorité de protection des données (APD)</a>, Rue de la Presse 35, 1000 Bruxelles.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        Ce site ne dépose <strong>aucun cookie de tracking</strong> ni de publicité. Seuls des cookies strictement nécessaires au fonctionnement technique peuvent être utilisés, sans traitement de données personnelles.
+      </p>
+
+      <p><a href="/">← Retour à l'accueil</a></p>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .legal { padding-block: var(--sp-8); }
+  .legal h1 { margin-bottom: var(--sp-3); }
+  .legal h2 { margin-top: var(--sp-6); margin-bottom: var(--sp-3); font-size: var(--fs-lg); }
+  .legal p, .legal ul { color: var(--color-ink-soft); margin-bottom: var(--sp-3); }
+  .legal ul { padding-left: 1.25rem; list-style: disc; }
+  .legal ul li { margin-bottom: 0.35rem; }
+  .updated { color: var(--color-muted); font-size: var(--fs-sm); margin-bottom: var(--sp-6); }
+</style>

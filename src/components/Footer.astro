@@ -1,0 +1,104 @@
+---
+import { site } from '../data/site.ts';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" role="contentinfo">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18M3 12h18" />
+          </svg>
+        </span>
+        <div>
+          <strong>{site.nom}</strong>
+          <div>{site.titre}</div>
+        </div>
+      </div>
+      <p class="footer-blurb">
+        Infirmière à domicile conventionnée INAMI à {site.ville}. Soins adaptés, discrets, humains.
+      </p>
+    </div>
+
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href={`tel:${site.telephoneLien}`}>{site.telephoneAffiche}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li>{site.rue}</li>
+        <li>{site.codePostal} {site.ville}, {site.pays}</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Infos légales</h2>
+      <ul>
+        <li>N° INAMI : {site.inami}</li>
+        <li>N° entreprise : {site.bce}</li>
+        <li>{site.formeJuridique}</li>
+        <li><a href="/mentions-legales/">Mentions légales</a></li>
+        <li><a href="/confidentialite/">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Navigation</h2>
+      <ul>
+        <li><a href="/#services">Services</a></li>
+        <li><a href="/#a-propos">À propos</a></li>
+        <li><a href="/#zone">Zone</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="emergency" role="note">
+    <div class="container">
+      <strong>⚠️ En cas d'urgence vitale</strong> — ce site n'est pas un service d'urgence. Composez le <a href="tel:112">112</a>.
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <small>© {year} {site.nom}. Tous droits réservés.</small>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-ink); color: #e6eef1; margin-top: var(--sp-8); }
+  .footer-grid {
+    display: grid;
+    gap: var(--sp-6);
+    grid-template-columns: 1fr;
+    padding-block: var(--sp-8) var(--sp-6);
+  }
+  @media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+
+  .site-footer h2 { font-family: var(--font-heading); color: #fff; font-size: var(--fs-md); margin-bottom: var(--sp-3); }
+  .site-footer ul { display: grid; gap: var(--sp-2); font-size: var(--fs-sm); color: #cfd9de; }
+  .site-footer a { color: #fff; text-decoration-color: rgba(255,255,255,0.3); }
+  .site-footer a:hover { color: var(--color-accent); }
+
+  .footer-brand .brand { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); color: #fff; font-family: var(--font-heading); }
+  .footer-brand .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; background: var(--color-primary); border-radius: var(--radius-sm); color: #fff; }
+  .footer-brand .brand strong { display: block; font-size: 1.1rem; color: #fff; }
+  .footer-brand .brand div div { font-size: var(--fs-xs); color: #a9bdc6; font-family: var(--font-body); }
+  .footer-blurb { color: #cfd9de; font-size: var(--fs-sm); }
+
+  .emergency {
+    background: color-mix(in srgb, var(--color-accent) 20%, var(--color-ink));
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-block: var(--sp-3);
+    font-size: var(--fs-sm);
+  }
+  .emergency strong { color: var(--color-accent); }
+  .emergency a { color: var(--color-accent); font-weight: 600; }
+
+  .footer-bottom { padding-block: var(--sp-4); }
+  .footer-bottom small { color: #a9bdc6; font-size: var(--fs-xs); }
+</style>

@@ -1,0 +1,213 @@
+---
+import { site } from '../data/site.ts';
+import RevealOnScroll from './RevealOnScroll.astro';
+---
+<section id="faq" class="faq" aria-labelledby="faq-title">
+  <div class="container container-narrow">
+    <RevealOnScroll>
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2 id="faq-title" class="section-title">On répond à vos doutes</h2>
+      <p class="section-lede">
+        Les questions que l'on me pose le plus souvent. Une autre interrogation&nbsp;? <a href="#contact">Écrivez-moi</a>.
+      </p>
+    </RevealOnScroll>
+
+    <dl class="faq-list">
+      {site.faq.map((item, i) => (
+        <RevealOnScroll as="div" delay={i * 50} class="faq-item">
+          <details>
+            <summary>
+              <span class="faq-plus" aria-hidden="true">
+                <span></span><span></span>
+              </span>
+              <span class="faq-question">{item.q}</span>
+            </summary>
+            <div class="faq-answer">
+              <p>{item.r}</p>
+            </div>
+          </details>
+        </RevealOnScroll>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .faq { background: var(--color-bg-soft); }
+  .faq-list { display: grid; gap: var(--sp-3); }
+
+  .faq-item {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+  }
+  .faq-item:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 20%, var(--color-border));
+  }
+  .faq-item:has(details[open]) {
+    border-color: color-mix(in srgb, var(--color-primary) 40%, var(--color-border));
+    box-shadow: var(--shadow);
+  }
+
+  details summary {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: var(--sp-4) var(--sp-5);
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-heading);
+    font-size: var(--fs-md);
+    user-select: none;
+    transition: color var(--transition);
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary:hover { color: var(--color-primary-dark); }
+  details summary:hover .faq-plus { border-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 15%, transparent); }
+
+  .faq-question { flex: 1; }
+
+  /* Icône + animée en croix → tiret (plus élégant qu'un chevron pour une FAQ) */
+  .faq-plus {
+    position: relative;
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-border);
+    background: var(--color-bg);
+    transition: background-color 260ms ease, border-color 260ms ease, transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .faq-plus span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-primary-dark);
+    transform-origin: center;
+    transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .faq-plus span:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg); }
+  .faq-plus span:nth-child(2) { transform: translate(-50%, -50%) rotate(90deg); }
+
+  details[open] .faq-plus {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    transform: rotate(180deg);
+  }
+  details[open] .faq-plus span { background: #fff; }
+  details[open] .faq-plus span:nth-child(2) { transform: translate(-50%, -50%) rotate(0deg); }
+
+  /* Animation d'ouverture / fermeture — pilotée par JS (Web Animations API)
+     avec fallback CSS pur en cas d'échec. */
+  .faq-answer {
+    padding: 0 var(--sp-5);
+    color: var(--color-ink-soft);
+    overflow: hidden;
+  }
+  .faq-answer p {
+    font-size: var(--fs-sm);
+    line-height: var(--lh-body);
+    padding-bottom: var(--sp-5);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 360ms ease 80ms, transform 360ms ease 80ms;
+  }
+  details[open] .faq-answer p { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-plus, .faq-plus span, .faq-answer, .faq-answer p { transition: none !important; }
+  }
+</style>
+
+<script>
+  /**
+   * Anime la hauteur de <details> à l'ouverture / fermeture via la Web Animations API.
+   * Principe :
+   *  - Ouverture : on mesure la hauteur de départ (collapsed), on force open=true,
+   *    on mesure la hauteur finale (expanded), puis on anime de l'une à l'autre.
+   *  - Fermeture : on mesure la hauteur actuelle (expanded), on anime vers la
+   *    hauteur collapsed, puis on met open=false à la fin.
+   * Respecte prefers-reduced-motion (pas d'animation, juste le toggle natif).
+   */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const detailsList = document.querySelectorAll<HTMLDetailsElement>('.faq details');
+
+  detailsList.forEach((details) => {
+    const summary = details.querySelector<HTMLElement>('summary');
+    if (!summary) return;
+
+    let animation: Animation | null = null;
+    let isClosing = false;
+    let isExpanding = false;
+
+    summary.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (prefersReduced.matches) {
+        details.open = !details.open;
+        return;
+      }
+
+      details.style.overflow = 'hidden';
+
+      if (isClosing || !details.open) {
+        open();
+      } else if (isExpanding || details.open) {
+        shrink();
+      }
+    });
+
+    function shrink() {
+      isClosing = true;
+      const startHeight = `${details.offsetHeight}px`;
+      const endHeight = `${summary!.offsetHeight}px`;
+
+      if (animation) animation.cancel();
+
+      animation = details.animate(
+        { height: [startHeight, endHeight] },
+        { duration: 320, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+      );
+
+      animation.onfinish = () => onAnimationFinish(false);
+      animation.oncancel = () => (isClosing = false);
+    }
+
+    function open() {
+      details.style.height = `${details.offsetHeight}px`;
+      details.open = true;
+      window.requestAnimationFrame(() => expand());
+    }
+
+    function expand() {
+      isExpanding = true;
+      const startHeight = `${details.offsetHeight}px`;
+      const endHeight = `${summary!.offsetHeight + (details.querySelector('.faq-answer') as HTMLElement).offsetHeight}px`;
+
+      if (animation) animation.cancel();
+
+      animation = details.animate(
+        { height: [startHeight, endHeight] },
+        { duration: 380, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+      );
+
+      animation.onfinish = () => onAnimationFinish(true);
+      animation.oncancel = () => (isExpanding = false);
+    }
+
+    function onAnimationFinish(openState: boolean) {
+      details.open = openState;
+      animation = null;
+      isClosing = false;
+      isExpanding = false;
+      details.style.height = '';
+      details.style.overflow = '';
+    }
+  });
+</script>

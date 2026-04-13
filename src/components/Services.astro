@@ -1,0 +1,80 @@
+---
+import { site } from '../data/site.ts';
+import RevealOnScroll from './RevealOnScroll.astro';
+
+const icons: Record<string, string> = {
+  hygiene: 'M12 2v6M8 5h8M5 12a7 7 0 0 0 14 0M5 12h14M6 22l1-4h10l1 4',
+  bandage: 'M4 13 13 4a4.2 4.2 0 1 1 6 6l-9 9a4.2 4.2 0 1 1-6-6z M8 12l4 4 M10 8l6 6',
+  syringe: 'm18 2 4 4 M15 5l4 4 M13 7l4 4-7 7H6v-4z M2 22l4-4',
+  blood: 'M12 3s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z',
+  diabetes: 'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z',
+  heart: 'M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z',
+};
+---
+<section id="services" aria-labelledby="services-title">
+  <div class="container">
+    <RevealOnScroll>
+      <p class="eyebrow">Services</p>
+      <h2 id="services-title" class="section-title">Des soins complets, adaptés à chaque patient</h2>
+      <p class="section-lede">
+        Chaque prestation est réalisée sur prescription médicale, dans le respect des protocoles et de votre rythme de vie. Voici les soins les plus fréquemment demandés.
+      </p>
+    </RevealOnScroll>
+
+    <ul class="service-grid" role="list">
+      {site.services.map((s, i) => (
+        <RevealOnScroll as="li" delay={i * 60} class="service-card">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d={icons[s.icone] ?? icons.heart} />
+            </svg>
+          </span>
+          <h3>{s.titre}</h3>
+          <p>{s.description}</p>
+        </RevealOnScroll>
+      ))}
+    </ul>
+
+    <RevealOnScroll class="services-footnote">
+      <p>
+        Un soin spécifique dont vous avez besoin n'apparaît pas ici ? <a href="#contact">Contactez-moi</a>, nous regarderons ensemble.
+      </p>
+    </RevealOnScroll>
+  </div>
+</section>
+
+<style>
+  .service-grid {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) { .service-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .service-grid { grid-template-columns: repeat(3, 1fr); gap: var(--sp-5); } }
+
+  .service-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--sp-5);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  }
+  .service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+  }
+  .service-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px; height: 44px;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--color-primary) 12%, var(--color-bg));
+    color: var(--color-primary-dark);
+    margin-bottom: var(--sp-4);
+  }
+  .service-card h3 { margin-bottom: var(--sp-2); }
+  .service-card p { color: var(--color-ink-soft); font-size: var(--fs-sm); }
+
+  .services-footnote { margin-top: var(--sp-6); color: var(--color-ink-soft); font-size: var(--fs-sm); }
+</style>

@@ -1,0 +1,14 @@
+{
+  "name": "{{NOM}} — Infirmière à domicile",
+  "short_name": "{{NOM}}",
+  "description": "Infirmière indépendante à domicile à {{VILLE}}, conventionnée INAMI.",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "background_color": "#fafaf7",
+  "theme_color": "#2a9d8f",
+  "lang": "fr-BE",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

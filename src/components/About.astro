@@ -1,0 +1,104 @@
+---
+import { site } from '../data/site.ts';
+import RevealOnScroll from './RevealOnScroll.astro';
+
+const valeurs = [
+  { titre: 'Écoute', texte: 'Je prends le temps de comprendre votre situation et vos besoins, en soutien aussi de vos proches.' },
+  { titre: 'Disponibilité', texte: 'Un contact direct, des horaires adaptés, une présence régulière et fiable.' },
+  { titre: 'Secret professionnel', texte: 'Confidentialité absolue de vos informations de santé, comme l\u2019exige le code de déontologie.' },
+  { titre: 'Professionnalisme', texte: 'Formation continue, respect des protocoles et des bonnes pratiques infirmières.' },
+];
+---
+<section id="a-propos" class="about" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <RevealOnScroll class="about-intro">
+      <p class="eyebrow">À propos</p>
+      <h2 id="about-title" class="section-title">Un accompagnement humain, chez vous</h2>
+      <p>
+        Je m'appelle <strong>{site.nom}</strong>, infirmière indépendante diplômée et conventionnée INAMI. Après plusieurs années en milieu hospitalier, j'ai choisi d'exercer à domicile pour offrir un suivi plus proche, plus personnalisé, là où vous vous sentez le mieux&nbsp;: chez vous.
+      </p>
+      <p>
+        Mon engagement&nbsp;: vous soigner avec rigueur, dans un cadre de confiance et de respect mutuel. Je collabore étroitement avec votre médecin traitant et votre entourage pour coordonner les soins.
+      </p>
+      <dl class="about-facts">
+        <div>
+          <dt>N° INAMI</dt>
+          <dd>{site.inami}</dd>
+        </div>
+        <div>
+          <dt>Statut</dt>
+          <dd>Conventionnée · Tiers payant</dd>
+        </div>
+        <div>
+          <dt>Zone</dt>
+          <dd>{site.ville} et environs</dd>
+        </div>
+      </dl>
+    </RevealOnScroll>
+
+    <RevealOnScroll class="about-values" delay={100}>
+      <ul role="list">
+        {valeurs.map((v) => (
+          <li>
+            <h3>{v.titre}</h3>
+            <p>{v.texte}</p>
+          </li>
+        ))}
+      </ul>
+    </RevealOnScroll>
+  </div>
+</section>
+
+<style>
+  .about { background: var(--color-bg-soft); }
+  .about-grid {
+    display: grid;
+    gap: var(--sp-7);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 960px) { .about-grid { grid-template-columns: 1.1fr 1fr; gap: var(--sp-8); align-items: start; } }
+
+  .about-intro p { color: var(--color-ink-soft); margin-bottom: var(--sp-4); }
+  .about-intro p strong { color: var(--color-ink); }
+
+  .about-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--sp-3);
+    margin-top: var(--sp-5);
+    padding: var(--sp-4);
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+  }
+  .about-facts dt { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.15rem; }
+  .about-facts dd { font-size: var(--fs-sm); color: var(--color-ink); font-weight: 500; }
+
+  .about-values ul {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-4);
+  }
+  @media (min-width: 480px) { .about-values ul { grid-template-columns: 1fr 1fr; } }
+  .about-values li {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: var(--sp-5);
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .about-values li:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .about-values h3 {
+    font-size: var(--fs-md);
+    margin-bottom: var(--sp-2);
+    display: flex; align-items: center; gap: var(--sp-2);
+  }
+  .about-values h3::before {
+    content: '';
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    flex-shrink: 0;
+  }
+  .about-values p { color: var(--color-ink-soft); font-size: var(--fs-sm); }
+</style>

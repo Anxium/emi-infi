@@ -1,0 +1,253 @@
+---
+import { site } from '../data/site.ts';
+import RevealOnScroll from './RevealOnScroll.astro';
+---
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <RevealOnScroll class="contact-info">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title" class="section-title">Un besoin, une question&nbsp;?</h2>
+      <p class="section-lede">
+        Le moyen le plus rapide reste le téléphone. Je réponds dès que je suis disponible entre deux visites, ou je vous rappelle dès que possible.
+      </p>
+
+      <ul class="contact-list" role="list">
+        <li>
+          <a href={`tel:${site.telephoneLien}`} aria-label={`Appeler ${site.telephoneAffiche}`}>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92Z" />
+              </svg>
+            </span>
+            <span>
+              <strong>Téléphone</strong>
+              <span class="contact-value">{site.telephoneAffiche}</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href={`https://wa.me/${site.whatsappLien}`} target="_blank" rel="noopener">
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            </span>
+            <span>
+              <strong>WhatsApp</strong>
+              <span class="contact-value">Écrire un message</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.email}`}>
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </span>
+            <span>
+              <strong>E-mail</strong>
+              <span class="contact-value">{site.email}</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="hours" aria-labelledby="hours-title">
+        <h3 id="hours-title">Horaires</h3>
+        <ul role="list">
+          {site.horaires.map((h) => (
+            <li><span>{h.jour}</span><span>{h.plage}</span></li>
+          ))}
+        </ul>
+      </div>
+    </RevealOnScroll>
+
+    <RevealOnScroll class="contact-form-wrap" delay={100}>
+      <form class="contact-form" id="contact-form" aria-label="Formulaire de contact" novalidate>
+        <h3>Écrivez-moi</h3>
+
+        <div class="field">
+          <label for="f-name">Nom et prénom <span aria-hidden="true">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required aria-required="true" />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="f-email">E-mail <span aria-hidden="true">*</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true" />
+          </div>
+          <div class="field">
+            <label for="f-phone">Téléphone</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-msg">Votre message <span aria-hidden="true">*</span></label>
+          <textarea id="f-msg" name="message" rows="5" required aria-required="true"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Envoyer ma demande</button>
+          <p class="form-status" role="status" aria-live="polite" id="form-status"></p>
+        </div>
+
+        <p class="privacy-note">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          Vos données sont traitées uniquement pour répondre à votre demande et ne sont jamais partagées. En savoir plus&nbsp;: <a href="/confidentialite/">politique de confidentialité</a>.
+        </p>
+      </form>
+    </RevealOnScroll>
+  </div>
+</section>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: var(--sp-7);
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  @media (min-width: 960px) { .contact-grid { grid-template-columns: 0.9fr 1.1fr; gap: var(--sp-8); } }
+
+  .contact-list { display: grid; gap: var(--sp-3); margin-bottom: var(--sp-6); }
+  .contact-list a {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: var(--sp-4);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--color-ink);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  }
+  .contact-list a:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+  }
+  .contact-list a > span:last-child { display: flex; flex-direction: column; }
+  .contact-list strong { font-size: var(--fs-sm); }
+  .contact-value { color: var(--color-ink-soft); font-size: var(--fs-sm); }
+  .contact-icon {
+    display: grid; place-items: center;
+    width: 42px; height: 42px;
+    background: color-mix(in srgb, var(--color-primary) 12%, var(--color-bg));
+    color: var(--color-primary-dark);
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+
+  .hours {
+    padding: var(--sp-4) var(--sp-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+  .hours h3 { font-family: var(--font-heading); font-size: var(--fs-md); margin-bottom: var(--sp-3); }
+  .hours ul { display: grid; gap: var(--sp-2); }
+  .hours li {
+    display: flex; justify-content: space-between; gap: var(--sp-3);
+    font-size: var(--fs-sm); color: var(--color-ink-soft);
+    padding-block: 0.2rem;
+    border-bottom: 1px dashed var(--color-border);
+  }
+  .hours li:last-child { border-bottom: none; }
+  .hours li span:first-child { color: var(--color-ink); font-weight: 500; }
+
+  .contact-form {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-6);
+    box-shadow: var(--shadow-sm);
+  }
+  .contact-form h3 { font-family: var(--font-heading); font-size: var(--fs-lg); margin-bottom: var(--sp-5); }
+  .field { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-4); }
+  .field label { font-size: var(--fs-sm); font-weight: 500; color: var(--color-ink); }
+  .field input, .field textarea {
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-size: var(--fs-sm);
+    transition: border-color var(--transition), background-color var(--transition);
+    width: 100%;
+  }
+  .field input:focus, .field textarea:focus {
+    border-color: var(--color-primary);
+    background: var(--color-surface);
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+  .field input:invalid:not(:placeholder-shown),
+  .field textarea:invalid:not(:placeholder-shown) {
+    border-color: var(--color-danger);
+  }
+  .field textarea { resize: vertical; min-height: 120px; font-family: inherit; }
+  .row { display: grid; gap: var(--sp-4); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
+
+  .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); margin-top: var(--sp-2); }
+  .form-status { font-size: var(--fs-sm); color: var(--color-primary-ink); }
+  .form-status.error { color: var(--color-danger); }
+
+  .privacy-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    margin-top: var(--sp-5);
+    padding-top: var(--sp-4);
+    border-top: 1px dashed var(--color-border);
+    font-size: var(--fs-xs);
+    color: var(--color-muted);
+    max-width: none;
+  }
+  .privacy-note svg { margin-top: 2px; flex-shrink: 0; color: var(--color-primary-dark); }
+</style>
+
+<script define:vars={{ email: site.email, nom: site.nom }}>
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  if (form && status) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const fromEmail = String(data.get('email') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const message = String(data.get('message') || '').trim();
+
+      if (!name || !fromEmail || !message) {
+        status.textContent = 'Merci de remplir les champs obligatoires.';
+        status.classList.add('error');
+        return;
+      }
+
+      const subject = `Demande de contact — ${name}`;
+      const body = [
+        `Bonjour ${nom},`,
+        '',
+        message,
+        '',
+        '--',
+        `De : ${name}`,
+        `E-mail : ${fromEmail}`,
+        phone ? `Téléphone : ${phone}` : null,
+      ].filter(Boolean).join('\n');
+
+      const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.classList.remove('error');
+      status.textContent = 'Ouverture de votre messagerie…';
+      window.location.href = mailto;
+    });
+  }
+</script>

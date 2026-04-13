@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout title="Page introuvable | 404" description="La page demandée est introuvable.">
+  <Header />
+  <main id="main" class="notfound">
+    <div class="container container-narrow">
+      <p class="eyebrow">Erreur 404</p>
+      <h1>Cette page n'existe pas</h1>
+      <p>Le lien que vous avez suivi est peut-être obsolète. Revenez à l'accueil pour retrouver toutes les informations.</p>
+      <a class="btn btn-primary" href="/">← Retour à l'accueil</a>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .notfound { padding-block: var(--sp-9); text-align: center; }
+  .notfound h1 { margin-bottom: var(--sp-4); }
+  .notfound p { color: var(--color-ink-soft); margin-inline: auto; margin-bottom: var(--sp-6); }
+  .notfound .btn { margin-inline: auto; }
+</style>
