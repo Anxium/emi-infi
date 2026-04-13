@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site.ts';
+import { site, url } from '../data/site.ts';
 ---
 <BaseLayout
   title={`Politique de confidentialité | ${site.nom}`}
@@ -77,7 +77,7 @@ import { site } from '../data/site.ts';
         Ce site ne dépose <strong>aucun cookie de tracking</strong> ni de publicité. Seuls des cookies strictement nécessaires au fonctionnement technique peuvent être utilisés, sans traitement de données personnelles.
       </p>
 
-      <p><a href="/">← Retour à l'accueil</a></p>
+      <p><a href={url('')}>← Retour à l'accueil</a></p>
     </div>
   </main>
   <Footer />

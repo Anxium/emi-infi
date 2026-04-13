@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site.ts';
+import { site, url } from '../data/site.ts';
 ---
 <BaseLayout
   title={`Mentions légales | ${site.nom}`}
@@ -48,10 +48,10 @@ import { site } from '../data/site.ts';
 
       <h2>Protection des données</h2>
       <p>
-        Le traitement des données personnelles collectées via ce site est décrit dans notre <a href="/confidentialite/">politique de confidentialité</a>.
+        Le traitement des données personnelles collectées via ce site est décrit dans notre <a href={url('confidentialite/')}>politique de confidentialité</a>.
       </p>
 
-      <p><a href="/">← Retour à l'accueil</a></p>
+      <p><a href={url('')}>← Retour à l'accueil</a></p>
     </div>
   </main>
   <Footer />

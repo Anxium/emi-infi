@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site.ts';
+import { site, url } from '../data/site.ts';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
@@ -112,12 +112,12 @@ const faqSchema = {
     <meta name="twitter:image" content={ogImage} />
 
     <!-- Favicons / PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="manifest" href={url('manifest.webmanifest')} />
 
     <!-- Sitemap -->
-    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="sitemap" type="application/xml" href={url('sitemap-index.xml')} />
 
     <!-- Structured data -->
     {includeStructuredData && (

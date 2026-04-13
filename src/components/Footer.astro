@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site.ts';
+import { site, nav, url } from '../data/site.ts';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer" role="contentinfo">
@@ -37,19 +37,17 @@ const year = new Date().getFullYear();
         <li>N° INAMI : {site.inami}</li>
         <li>N° entreprise : {site.bce}</li>
         <li>{site.formeJuridique}</li>
-        <li><a href="/mentions-legales/">Mentions légales</a></li>
-        <li><a href="/confidentialite/">Politique de confidentialité</a></li>
+        <li><a href={url('mentions-legales/')}>Mentions légales</a></li>
+        <li><a href={url('confidentialite/')}>Politique de confidentialité</a></li>
       </ul>
     </div>
 
     <div>
       <h2>Navigation</h2>
       <ul>
-        <li><a href="/#services">Services</a></li>
-        <li><a href="/#a-propos">À propos</a></li>
-        <li><a href="/#zone">Zone</a></li>
-        <li><a href="/#faq">FAQ</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        {nav.map(({ href, label }) => (
+          <li><a href={href}>{label}</a></li>
+        ))}
       </ul>
     </div>
   </div>

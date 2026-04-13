@@ -123,3 +123,19 @@ export const site = {
 } as const;
 
 export type Site = typeof site;
+
+/** Prefixes a path with Astro's configured `base` (e.g. `/emi-infi/`). */
+export const url = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
+/**
+ * Liens de navigation partagés entre Header et Footer. On utilise des ancres
+ * absolues (base + #section) pour que la navigation fonctionne aussi depuis
+ * les pages secondaires (mentions-légales, confidentialité, 404).
+ */
+export const nav = [
+  { href: url('#services'), label: 'Services' },
+  { href: url('#a-propos'), label: 'À propos' },
+  { href: url('#zone'), label: 'Zone' },
+  { href: url('#faq'), label: 'FAQ' },
+  { href: url('#contact'), label: 'Contact' },
+];

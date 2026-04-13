@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   // IMPORTANT: remplacer par le vrai domaine de production avant déploiement.
   site: 'https://anxium.github.io',
-  base: '/emi-infi',
+  base: '/emi-infi/',
   integrations: [sitemap()],
   compressHTML: true,
   build: {

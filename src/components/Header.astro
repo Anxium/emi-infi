@@ -1,20 +1,9 @@
 ---
-import { site } from '../data/site.ts';
-
-// On utilise des liens absolus avec ancre (/#services) plutôt que des
-// ancres relatives (#services) pour que la navigation fonctionne aussi
-// depuis les pages secondaires (mentions-légales, confidentialité, 404).
-const nav = [
-  { href: '/#services', label: 'Services' },
-  { href: '/#a-propos', label: 'À propos' },
-  { href: '/#zone', label: 'Zone' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '/#contact', label: 'Contact' },
-];
+import { site, nav, url } from '../data/site.ts';
 ---
 <header class="site-header" role="banner">
   <div class="container header-inner">
-    <a href="/" class="brand" aria-label="Accueil">
+    <a href={url('')} class="brand" aria-label="Accueil">
       <span class="brand-mark" aria-hidden="true">
         <!-- Croix médicale stylisée -->
         <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
